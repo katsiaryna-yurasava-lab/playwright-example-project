@@ -9,7 +9,9 @@
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
     "test:report": "playwright show-report",
-    "test:codegen": "playwright codegen"
+    "test:codegen": "playwright codegen",
+    "test:pw:e2e": "playwright test tests/e2e",
+    "test:pw:api": "playwright test tests/api-tests"
   },
   "keywords": [
     "playwright",
