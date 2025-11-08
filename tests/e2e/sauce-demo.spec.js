@@ -32,5 +32,17 @@ test.describe('Sauce Demo E2E Tests', () => {
                     .toHaveText(productsData.products[i].price);
             }
         });
+
+        test('Scenario 2: Add Item to Cart', async ({page}) => {
+            const PRODUCT_NUMBER_TO_ADD = 3;
+            for (let productIndex = 0; productIndex < PRODUCT_NUMBER_TO_ADD; productIndex++) {
+                console.log(`WHEN User adds the product #${productIndex + 1} into the bucket`);
+                const productPage = new ProductPage(page);
+                await productPage.addProductToCardByIndex(productIndex);
+                console.log(`THEN cart badge correctly displays the number ${productIndex + 1}`)
+                await expect(productPage.shoppingCartBadge)
+                    .toHaveText((productIndex + 1).toString())
+            }
+        });
     });
 });
