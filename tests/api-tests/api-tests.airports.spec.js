@@ -3,27 +3,12 @@ const AirportAPI = require('../services/airport.api.js');
 const airportsData = require('../fixtures/airports.json');
 
 test.describe('API Tests', () => {
-    let airportAPI;
-    let response;
     let responseData;
 
-    /*
-    describe('Sauce demo API tests: /airports', () => {
-  describe('Sauce demo API tests: /airports/distance', () => {
-      it('Scenario 3: Verify Distance Between Airports', () => {
-          cy.log('Send a POST request to the endpoint /airports/distance with parameters for the airports KIX and NRT')
-          getDistanceBetweenAirports({from: 'KIX', to: 'NRT'}).then(response => {
-              cy.log('Verify that the calculated distance between these airports is greater than 400 km')
-              expect(response.body.data.attributes.kilometers).to.be.greaterThan(400)
-          })
-      })
-  })
-     */
-
     test.beforeAll(async ({request}) => {
-        airportAPI = new AirportAPI(request);
+        const airportAPI = new AirportAPI(request);
         console.log('GET request to the /airports endpoint');
-        response = await airportAPI.getAllAirports();
+        const response = await airportAPI.getAllAirports();
 
         console.log('Verify that the status code is 200');
         expect(response.status()).toBe(200);
