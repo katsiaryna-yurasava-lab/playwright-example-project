@@ -1,6 +1,5 @@
 const {test, expect} = require('@playwright/test');
 const AirportAPI = require('../services/airport.api.js');
-const airportsData = require('../fixtures/airports.json');
 
 test.describe('API Tests', () => {
     let responseData;
@@ -25,4 +24,3 @@ test.describe('API Tests', () => {
     });
 
 });
-
