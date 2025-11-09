@@ -4,6 +4,8 @@ const airportsData = require('../fixtures/airports.json');
 
 test.describe('API Tests', () => {
     let airportAPI;
+    let response;
+    let responseData;
 
     /*
     describe('Sauce demo API tests: /airports', () => {
@@ -20,34 +22,26 @@ test.describe('API Tests', () => {
 
     test.beforeAll(async ({request}) => {
         airportAPI = new AirportAPI(request);
+        console.log('GET request to the /airports endpoint');
+        response = await airportAPI.getAllAirports();
+
+        console.log('Verify that the status code is 200');
+        expect(response.status()).toBe(200);
+        responseData = await response.json();
+
+        console.log('Verify that response contains array with airports');
+        expect(Array.isArray(responseData.data)).toBeTruthy();
+        expect(responseData.data.length).toBeGreaterThan(0);
     });
 
     test.describe('Airports API', () => {
         test('Scenario 1: Verify Airport Count', async () => {
-
-            console.log('GET request to the /airports endpoint');
-            const response = await airportAPI.getAllAirports();
-
-            console.log('Verify that the status code is 200');
-            expect(response.status()).toBe(200);
-            const responseData = await response.json();
-
-            console.log('Verify that response contains array with airports');
-            expect(Array.isArray(responseData.data)).toBeTruthy();
-            expect(responseData.data.length).toBeGreaterThan(0);
-
             const EXPECTED_AIRPORT_NUMBER = 30;
             console.log(`Verify that the response contains exactly ${EXPECTED_AIRPORT_NUMBER} airports.`)
             expect(responseData.data.length).toBe(EXPECTED_AIRPORT_NUMBER);
         });
 
         test('Scenario 2: Verify Specific Airports', async () => {
-            console.log('GET request to the /airports endpoint');
-            const response = await airportAPI.getAllAirports();
-
-            expect(response.status()).toBe(200);
-            const responseData = await response.json();
-
             console.log('Collect airport names from the response data');
             const names = responseData.data
                 .map(item => item?.attributes?.name)
@@ -65,7 +59,6 @@ test.describe('API Tests', () => {
                     `Expected airport "${expectedName}" to be present in response`
                 ).toBeTruthy();
             }
-
         });
     });
 
