@@ -1,34 +1,5 @@
-{
-  "airports": [
-    {
-      "id": 1,
-      "name": "John F. Kennedy International Airport",
-      "code": "JFK",
-      "city": "New York",
-      "country": "United States"
-    },
-    {
-      "id": 2,
-      "name": "Heathrow Airport",
-      "code": "LHR",
-      "city": "London",
-      "country": "United Kingdom"
-    },
-    {
-      "id": 3,
-      "name": "Charles de Gaulle Airport",
-      "code": "CDG",
-      "city": "Paris",
-      "country": "France"
-    },
-    {
-      "id": 4,
-      "name": "Tokyo Haneda Airport",
-      "code": "HND",
-      "city": "Tokyo",
-      "country": "Japan"
-    }
-  ]
-}
-
-
+[
+  "Akureyri Airport",
+  "St. Anthony Airport",
+  "CFB Bagotville"
+]

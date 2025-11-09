@@ -3,11 +3,11 @@ const { request } = require('@playwright/test');
 class AirportAPI {
   constructor(requestContext) {
     this.requestContext = requestContext;
-    this.baseUrl = 'https://api.instantwebtools.net/v1';
+    this.baseUrl = 'https://airportgap.com/api';
   }
 
-  async getAllAirlines() {
-    return await this.requestContext.get(`${this.baseUrl}/airlines`);
+  async getAllAirports() {
+    return await this.requestContext.get(`${this.baseUrl}/airports`);
   }
 
   async getAirlineById(id) {
